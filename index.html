@@ -1,0 +1,1461 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JIWLIWCAMERA (เช่าชุด) - ระบบจองคิวเช่าชุดออนไลน์แบบเรียลไทม์</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Prompt & Cormorant Garamond -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,600&family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        body {
+            font-family: 'Prompt', sans-serif;
+            background-color: #fcf7fa;
+            color: #4a3548;
+            overflow-x: hidden;
+        }
+
+        .font-script {
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+        }
+
+        /* Gingham Pastel Pink Pattern matching the poster footer */
+        .bg-gingham-pastel {
+            background-color: #ffffff;
+            background-image: 
+                linear-gradient(90deg, rgba(229, 165, 202, 0.25) 50%, transparent 50%),
+                linear-gradient(rgba(229, 165, 202, 0.25) 50%, transparent 50%);
+            background-size: 36px 36px;
+        }
+
+        /* Soft Watercolor Mauve Header Background */
+        .bg-watercolor-header {
+            background: radial-gradient(circle at 15% 20%, rgba(213, 184, 209, 0.45) 0%, transparent 50%),
+                        radial-gradient(circle at 85% 30%, rgba(242, 198, 222, 0.45) 0%, transparent 50%),
+                        radial-gradient(circle at 50% 80%, rgba(226, 208, 228, 0.4) 0%, transparent 60%),
+                        #faf4f8;
+        }
+
+        /* Stitched Pill Badge matching the poster price tags */
+        .pill-stitched {
+            background-color: #d6c8d4;
+            border: 1.5px dashed #7a5c76;
+            color: #543850;
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+        }
+
+        .pill-stitched:hover, .pill-stitched.active {
+            background-color: #5d3e58;
+            border-color: #ffffff;
+            color: #ffffff;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px -3px rgba(93, 62, 88, 0.25);
+        }
+
+        /* Sparkle Floating Animation */
+        @keyframes floatSparkle {
+            0%, 100% { transform: translateY(0) scale(1) rotate(0deg); opacity: 0.65; }
+            50% { transform: translateY(-6px) scale(1.1) rotate(8deg); opacity: 1; }
+        }
+        .animate-sparkle {
+            animation: floatSparkle 4s ease-in-out infinite;
+        }
+        .animate-sparkle-delay {
+            animation: floatSparkle 5s ease-in-out 1.5s infinite;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f8eef4;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #d5b8d1;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #b58eb0;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between bg-watercolor-header relative">
+
+    <!-- Decorative Floating Sparkles SVG (Strictly pointer-events-none) -->
+    <div class="pointer-events-none fixed inset-0 overflow-hidden z-0" aria-hidden="true">
+        <svg class="pointer-events-none absolute top-12 left-6 w-8 h-8 text-pink-300/60 animate-sparkle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z" />
+        </svg>
+        <svg class="pointer-events-none absolute top-28 right-8 w-10 h-10 text-purple-300/60 animate-sparkle-delay" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z" />
+        </svg>
+        <svg class="pointer-events-none absolute bottom-32 left-10 w-6 h-6 text-pink-300/50 animate-sparkle-delay" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <circle cx="12" cy="12" r="9" />
+        </svg>
+    </div>
+
+    <!-- Top Navigation & Live Sync Bar -->
+    <header class="sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-pink-100 shadow-sm">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+            <!-- Brand Title -->
+            <div class="flex items-center gap-2.5">
+                <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-[#d5b8d1] to-[#f4c6df] flex items-center justify-center text-[#543850] shadow-inner border border-white">
+                    <i data-lucide="sparkles" class="w-5 h-5"></i>
+                </div>
+                <div>
+                    <h1 class="text-lg sm:text-xl font-bold tracking-[0.14em] text-[#543850] leading-tight">
+                        JIWLIWCAMERA <span class="text-sm font-medium tracking-normal text-[#82637e]">(เช่าชุด)</span>
+                    </h1>
+                    <!-- Real-time Connection Indicator -->
+                    <div class="flex items-center gap-1.5 text-xs">
+                        <span id="syncDot" class="w-2 h-2 rounded-full bg-emerald-500 shadow-[0_0_8px_#10b981]"></span>
+                        <span id="syncText" class="text-[#82637e] font-medium">ระบบเรียลไทม์พร้อมใช้งาน (Live)</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Action Controls -->
+            <div class="flex items-center gap-2 sm:gap-3">
+                <button type="button" onclick="scrollToSection('queueSection')" class="px-3.5 py-2 rounded-full text-xs sm:text-sm font-medium bg-[#f6ebf3] text-[#543850] hover:bg-[#ebd7e6] transition flex items-center gap-1.5 border border-[#e3c6dc] cursor-pointer">
+                    <i data-lucide="calendar-clock" class="w-4 h-4 text-[#8c5883]"></i>
+                    <span>เช็กคิวว่าง</span>
+                    <span id="activeQueueBadge" class="ml-0.5 px-1.5 py-0.2 bg-[#543850] text-white text-[11px] rounded-full">0</span>
+                </button>
+
+                <button type="button" id="toggleAdminBtn" onclick="toggleAdminMode()" class="px-3.5 py-2 rounded-full text-xs sm:text-sm font-medium bg-white text-[#543850] hover:bg-pink-50 transition flex items-center gap-1.5 border border-[#d6c8d4] shadow-sm cursor-pointer">
+                    <i data-lucide="store" class="w-4 h-4 text-[#8c5883]"></i>
+                    <span id="adminBtnLabel">โหมดร้านค้า</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="relative z-10 max-w-6xl mx-auto w-full px-4 sm:px-6 py-6 sm:py-8 space-y-8 flex-grow">
+
+        <!-- Notification Banner / Toast Container -->
+        <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+        <!-- Shop Owner / Admin Panel (Hidden by default, toggleable) -->
+        <section id="adminPanel" class="hidden bg-white/95 backdrop-blur-md rounded-3xl p-5 sm:p-7 border-2 border-dashed border-[#c7a8c2] shadow-lg transition-all">
+            <div class="flex flex-wrap items-center justify-between gap-4 pb-4 mb-5 border-b border-pink-100">
+                <div class="flex items-center gap-3">
+                    <div class="p-2.5 rounded-2xl bg-[#f3e3f0] text-[#543850]">
+                        <i data-lucide="crown" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-lg font-bold text-[#543850]">ระบบจัดการหลังบ้านร้าน JIWLIWCAMERA</h2>
+                        <p class="text-xs text-[#82637e]">เพิ่มชุดเช่าใหม่ อัปโหลดรูปจริงจากเครื่อง อัปเดตสถานะการเช่า และซิงก์ข้อมูลหน้าร้านแบบเรียลไทม์ทันที</p>
+                    </div>
+                </div>
+                <button type="button" onclick="toggleAdminMode()" class="text-xs px-3 py-1.5 rounded-full bg-gray-100 hover:bg-gray-200 text-gray-600 font-medium cursor-pointer">
+                    ปิดโหมดร้านค้า
+                </button>
+            </div>
+
+            <!-- Add New Outfit Form -->
+            <form id="addOutfitForm" onsubmit="handleAddOutfit(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 bg-[#fcf6fa] p-4 sm:p-5 rounded-2xl border border-[#ebd7e6]">
+                <div class="sm:col-span-2">
+                    <label class="block text-xs font-semibold text-[#543850] mb-1">ชื่อชุดและรายละเอียดไซส์ *</label>
+                    <input type="text" id="newOutfitName" required placeholder="เช่น เดรสลูกไม้สีขาว ไซส์ M (อก 32-36)" class="w-full px-3.5 py-2 rounded-xl border border-[#d6c8d4] bg-white text-sm focus:outline-none focus:ring-2 focus:ring-[#b58eb0]">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-[#543850] mb-1">แบรนด์ / ป้าย *</label>
+                    <input type="text" id="newOutfitBrand" required placeholder="เช่น SHEIN, งานป้าย" value="SHEIN" class="w-full px-3.5 py-2 rounded-xl border border-[#d6c8d4] bg-white text-sm focus:outline-none focus:ring-2 focus:ring-[#b58eb0]">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-[#543850] mb-1">อัปโหลดรูปจริงจากเครื่อง</label>
+                    <input type="file" id="newOutfitFile" accept="image/*" onchange="previewNewOutfitFile(event)" class="w-full text-xs text-[#543850] file:mr-2.5 file:py-1.5 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-[#f3e3f0] file:text-[#543850] hover:file:bg-[#e5cde0] cursor-pointer">
+                </div>
+
+                <div class="sm:col-span-2">
+                    <label class="block text-xs font-semibold text-[#543850] mb-1">รายละเอียดเพิ่มเติมของชุด</label>
+                    <input type="text" id="newOutfitDesc" placeholder="เช่น ผ้านุ่มใส่สบาย ปรับสายได้ พร้อมส่ง..." class="w-full px-3.5 py-2 rounded-xl border border-[#d6c8d4] bg-white text-sm focus:outline-none focus:ring-2 focus:ring-[#b58eb0]">
+                </div>
+                <div class="sm:col-span-2">
+                    <label class="block text-xs font-semibold text-[#543850] mb-1">หรือวางลิงก์รูปภาพ (Image URL)</label>
+                    <input type="url" id="newOutfitImage" placeholder="https://..." class="w-full px-3.5 py-2 rounded-xl border border-[#d6c8d4] bg-white text-sm focus:outline-none focus:ring-2 focus:ring-[#b58eb0]">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-[#543850] mb-1">ราคาเช่า 1 วัน (บาท) *</label>
+                    <input type="number" id="newPrice1" required min="1" value="69" class="w-full px-3.5 py-2 rounded-xl border border-[#d6c8d4] bg-white text-sm focus:outline-none focus:ring-2 focus:ring-[#b58eb0]">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-[#543850] mb-1">ราคาเช่า 3 วัน (บาท) *</label>
+                    <input type="number" id="newPrice3" required min="1" value="139" class="w-full px-3.5 py-2 rounded-xl border border-[#d6c8d4] bg-white text-sm focus:outline-none focus:ring-2 focus:ring-[#b58eb0]">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-[#543850] mb-1">ราคาเช่า 5 วัน (บาท) *</label>
+                    <input type="number" id="newPrice5" required min="1" value="189" class="w-full px-3.5 py-2 rounded-xl border border-[#d6c8d4] bg-white text-sm focus:outline-none focus:ring-2 focus:ring-[#b58eb0]">
+                </div>
+                <div class="flex items-end">
+                    <button type="submit" id="addOutfitSubmitBtn" class="w-full py-2 px-4 rounded-xl bg-[#543850] hover:bg-[#3f283c] text-white font-medium text-sm shadow-md transition flex items-center justify-center gap-2 cursor-pointer">
+                        <i data-lucide="plus-circle" class="w-4 h-4"></i>
+                        <span>เพิ่มชุดเข้าหน้าร้าน</span>
+                    </button>
+                </div>
+            </form>
+        </section>
+
+        <!-- Hero Poster Showcase & Catalog Header -->
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+            <div>
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-[#f3e3f0] text-[#6d4967] mb-2">
+                    <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+                    อัปเดตคิวว่างอัตโนมัติแบบเรียลไทม์
+                </span>
+                <h2 class="text-2xl sm:text-3xl font-bold text-[#543850]">รายการชุดพร้อมเช่า</h2>
+                <p class="text-sm text-[#82637e] mt-0.5">เลือกชุดที่ถูกใจ เช็กวันว่าง และกดจองคิวได้ทันที</p>
+            </div>
+
+            <!-- Filter Pills -->
+            <div class="flex items-center gap-2">
+                <button type="button" onclick="setCatalogFilter('all')" id="filterAll" class="px-3.5 py-1.5 rounded-full text-xs font-medium bg-[#543850] text-white transition cursor-pointer">
+                    ทั้งหมด
+                </button>
+                <button type="button" onclick="setCatalogFilter('available')" id="filterAvailable" class="px-3.5 py-1.5 rounded-full text-xs font-medium bg-white text-[#543850] border border-[#d6c8d4] hover:bg-pink-50 transition cursor-pointer">
+                    ว่างพร้อมเช่าวันนี้
+                </button>
+            </div>
+        </div>
+
+        <!-- Outfit Catalog Grid -->
+        <div id="catalogGrid" class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <!-- Cards will be dynamically rendered here -->
+        </div>
+
+        <!-- Live Rental Queue & Availability Schedule Section -->
+        <section id="queueSection" class="bg-white/95 backdrop-blur-md rounded-3xl p-5 sm:p-7 border border-[#ebd7e6] shadow-sm">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 mb-5 border-b border-pink-100">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-2xl bg-[#f6ebf3] flex items-center justify-center text-[#543850]">
+                        <i data-lucide="calendar-heart" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-lg sm:text-xl font-bold text-[#543850]">ตารางคิวเช่าชุดแบบเรียลไทม์</h3>
+                        <p class="text-xs text-[#82637e]">รายการจองล่าสุดจะแสดงที่นี่ทันที เพื่อป้องกันการจองวันซ้ำซ้อน</p>
+                    </div>
+                </div>
+
+                <!-- Filter Queue by Outfit -->
+                <div class="flex items-center gap-2">
+                    <select id="queueOutfitFilter" onchange="renderQueueTable()" class="px-3.5 py-2 rounded-xl border border-[#d6c8d4] bg-[#fcf7fa] text-xs sm:text-sm text-[#543850] focus:outline-none focus:ring-2 focus:ring-[#b58eb0] cursor-pointer">
+                        <option value="all">แสดงคิวทุกชุดในร้าน</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Queue List Container -->
+            <div id="queueListContainer" class="space-y-3">
+                <div class="text-center py-8 text-sm text-[#82637e]">กำลังโหลดข้อมูลคิวเช่า...</div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Poster-inspired Gingham Footer -->
+    <footer class="relative z-10 bg-gingham-pastel border-t border-pink-200/70 mt-12 py-8 px-4 text-center">
+        <div class="max-w-xl mx-auto bg-white/90 backdrop-blur-sm rounded-3xl py-5 px-6 shadow-sm border border-pink-100">
+            <div class="flex items-center justify-center gap-4 text-[#82637e] mb-1">
+                <span class="h-[1px] w-12 bg-[#c7a8c2]"></span>
+                <span class="font-script text-3xl text-[#543850] tracking-wide">thank you</span>
+                <span class="h-[1px] w-12 bg-[#c7a8c2]"></span>
+            </div>
+            <p class="text-xs sm:text-sm font-semibold tracking-[0.15em] text-[#543850] mt-1">JIWLIWCAMERA (เช่าชุด)</p>
+            <p class="text-[11px] text-[#82637e] mt-1">ระบบเช่าชุดออนไลน์ & เช็กคิวว่างเรียลไทม์ • ยินดีให้บริการค่ะ</p>
+        </div>
+    </footer>
+
+    <!-- Real-time Booking Modal -->
+    <div id="bookingModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#3b2538]/50 backdrop-blur-sm p-4 overflow-y-auto">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-5 sm:p-7 border-2 border-[#ebd7e6] shadow-2xl relative my-auto">
+            <!-- Close Button -->
+            <button type="button" onclick="closeBookingModal()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-[#f6ebf3] hover:bg-[#ebd7e6] text-[#543850] flex items-center justify-center transition cursor-pointer">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+
+            <div class="mb-4 pr-8">
+                <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#f3e3f0] text-[#6d4967] mb-1">
+                    จองคิวเช่าชุดออนไลน์
+                </span>
+                <h3 id="modalOutfitTitle" class="text-xl font-bold text-[#543850]">ปาดไหล่ไหมพรม ไซร้ S อก 28-34</h3>
+                <p id="modalOutfitBrand" class="text-xs text-[#82637e]">แบรนด์: SHEIN</p>
+            </div>
+
+            <!-- Booked Dates Warning Box for this Outfit -->
+            <div id="modalBookedDatesBox" class="mb-4 p-3 rounded-2xl bg-[#fcf5f9] border border-[#ebd7e6] text-xs">
+                <div class="font-semibold text-[#543850] flex items-center gap-1.5 mb-1">
+                    <i data-lucide="info" class="w-3.5 h-3.5 text-[#8c5883]"></i>
+                    <span>ช่วงวันที่ถูกจองแล้ว (กรุณาเลือกวันอื่น):</span>
+                </div>
+                <div id="modalBookedDatesList" class="text-[#82637e] flex flex-wrap gap-1.5">
+                    <span>ยังไม่มีคิวจอง ว่างทุกวันค่ะ</span>
+                </div>
+            </div>
+
+            <form id="bookingForm" onsubmit="submitBooking(event)" class="space-y-4">
+                <input type="hidden" id="bookingOutfitId">
+
+                <!-- Step 1: Select Package -->
+                <div>
+                    <label class="block text-xs font-semibold text-[#543850] mb-2">1. เลือกแพ็กเกจระยะเวลาเช่า *</label>
+                    <div class="grid grid-cols-3 gap-2.5" id="packageSelector">
+                        <button type="button" onclick="selectPackage(1)" id="pkgBtn1" class="pill-stitched active py-2.5 px-2 rounded-2xl text-center flex flex-col items-center justify-center">
+                            <span class="text-xs font-bold tracking-wider">1 DAY</span>
+                            <span id="pkgPrice1" class="text-sm font-bold mt-0.5">49 BATH</span>
+                        </button>
+                        <button type="button" onclick="selectPackage(3)" id="pkgBtn3" class="pill-stitched py-2.5 px-2 rounded-2xl text-center flex flex-col items-center justify-center">
+                            <span class="text-xs font-bold tracking-wider">3 DAY</span>
+                            <span id="pkgPrice3" class="text-sm font-bold mt-0.5">99 BATH</span>
+                        </button>
+                        <button type="button" onclick="selectPackage(5)" id="pkgBtn5" class="pill-stitched py-2.5 px-2 rounded-2xl text-center flex flex-col items-center justify-center">
+                            <span class="text-xs font-bold tracking-wider">5 DAY</span>
+                            <span id="pkgPrice5" class="text-sm font-bold mt-0.5">159 BATH</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Step 2: Start Date & Auto Return Date -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-[#543850] mb-1">2. วันที่เริ่มรับ/เช่าชุด *</label>
+                        <input type="date" id="bookingStartDate" required onchange="updateBookingDates()" class="w-full px-3.5 py-2 rounded-xl border border-[#d6c8d4] bg-white text-sm text-[#543850] focus:outline-none focus:ring-2 focus:ring-[#b58eb0]">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-[#543850] mb-1">วันที่ต้องส่งคืนชุด (อัตโนมัติ)</label>
+                        <input type="text" id="bookingEndDateDisplay" readonly class="w-full px-3.5 py-2 rounded-xl border border-[#ebd7e6] bg-[#f8eff6] text-sm font-semibold text-[#543850]">
+                    </div>
+                </div>
+
+                <!-- Real-time Availability Check Status -->
+                <div id="availabilityStatusAlert" class="p-3 rounded-xl text-xs font-medium flex items-center gap-2 bg-emerald-50 text-emerald-700 border border-emerald-200">
+                    <i data-lucide="check-circle-2" class="w-4 h-4 shrink-0"></i>
+                    <span>ช่วงวันที่เลือกว่างพร้อมให้เช่า!</span>
+                </div>
+
+                <!-- Step 3: Customer Info -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-[#543850] mb-1">ชื่อเล่น / ชื่อผู้เช่า *</label>
+                        <input type="text" id="customerName" required placeholder="เช่น น้องมิ้นท์" class="w-full px-3.5 py-2 rounded-xl border border-[#d6c8d4] bg-white text-sm focus:outline-none focus:ring-2 focus:ring-[#b58eb0]">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-[#543850] mb-1">IG หรือ Line ID *</label>
+                        <input type="text" id="customerSocial" required placeholder="เช่น @mint.style" class="w-full px-3.5 py-2 rounded-xl border border-[#d6c8d4] bg-white text-sm focus:outline-none focus:ring-2 focus:ring-[#b58eb0]">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-[#543850] mb-1">เบอร์โทรศัพท์ติดต่อ *</label>
+                        <input type="tel" id="customerPhone" required placeholder="08X-XXX-XXXX" class="w-full px-3.5 py-2 rounded-xl border border-[#d6c8d4] bg-white text-sm focus:outline-none focus:ring-2 focus:ring-[#b58eb0]">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-[#543850] mb-1">วิธีรับชุด *</label>
+                        <select id="deliveryMethod" class="w-full px-3.5 py-2 rounded-xl border border-[#d6c8d4] bg-white text-sm text-[#543850] focus:outline-none focus:ring-2 focus:ring-[#b58eb0]">
+                            <option value="นัดรับหน้าร้าน / จุดนัดพบ">นัดรับหน้าร้าน / จุดนัดพบ</option>
+                            <option value="ส่งพัสดุ (Flash / J&T)">ส่งพัสดุ (Flash / J&T)</option>
+                            <option value="เรียกแมสเซนเจอร์ (Grab / Lalamove)">เรียกแมสเซนเจอร์ (Grab / Lalamove)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Summary & Submit -->
+                <div class="pt-3 border-t border-pink-100 flex items-center justify-between gap-4">
+                    <div>
+                        <span class="text-xs text-[#82637e] block">ยอดค่าเช่ารวม</span>
+                        <span id="modalTotalPrice" class="text-xl font-bold text-[#543850]">49 บาท</span>
+                    </div>
+                    <button type="submit" id="confirmBookingBtn" class="px-6 py-3 rounded-2xl bg-[#543850] hover:bg-[#3e273b] disabled:bg-gray-300 disabled:cursor-not-allowed text-white font-semibold text-sm shadow-lg transition flex items-center gap-2 cursor-pointer">
+                        <i data-lucide="sparkles" class="w-4 h-4"></i>
+                        <span>ยืนยันการจองคิว</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Booking Slip / Receipt Modal -->
+    <div id="slipModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#3b2538]/60 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 border-2 border-dashed border-[#c7a8c2] shadow-2xl text-center relative overflow-hidden">
+            <div class="w-14 h-14 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto mb-3">
+                <i data-lucide="check-circle" class="w-8 h-8"></i>
+            </div>
+            <h3 class="text-xl font-bold tracking-wider text-[#543850]">JIWLIWCAMERA <span class="text-sm font-medium">(เช่าชุด)</span></h3>
+            <p class="text-xs text-emerald-600 font-semibold mt-0.5">จองคิวเช่าชุดสำเร็จ! บันทึกคิวเรียลไทม์แล้ว</p>
+
+            <!-- Slip Card -->
+            <div id="slipContent" class="my-4 p-4 rounded-2xl bg-[#fcf6fa] border border-dashed border-[#c7a8c2] text-left space-y-2 text-xs sm:text-sm">
+                <!-- Populated dynamically -->
+            </div>
+
+            <div class="flex items-center justify-center gap-3 text-[#82637e] mb-4">
+                <span class="h-[1px] w-10 bg-[#c7a8c2]"></span>
+                <span class="font-script text-2xl text-[#543850]">thank you</span>
+                <span class="h-[1px] w-10 bg-[#c7a8c2]"></span>
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-2.5">
+                <button type="button" onclick="copySlipText()" class="flex-1 py-2.5 px-4 rounded-xl bg-[#f3e3f0] hover:bg-[#e6cde1] text-[#543850] font-semibold text-xs sm:text-sm transition flex items-center justify-center gap-1.5 cursor-pointer">
+                    <i data-lucide="copy" class="w-4 h-4"></i>
+                    <span>คัดลอกใบจองส่งร้าน</span>
+                </button>
+                <button type="button" onclick="closeSlipModal()" class="flex-1 py-2.5 px-4 rounded-xl bg-[#543850] hover:bg-[#3d263a] text-white font-semibold text-xs sm:text-sm transition cursor-pointer">
+                    เสร็จสิ้น
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Change Photo Modal -->
+    <div id="editPhotoModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#3b2538]/60 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 border-2 border-[#ebd7e6] shadow-2xl relative">
+            <button type="button" onclick="closeEditPhotoModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-[#f6ebf3] hover:bg-[#ebd7e6] text-[#543850] flex items-center justify-center cursor-pointer">
+                <i data-lucide="x" class="w-4 h-4"></i>
+            </button>
+            <h3 class="text-lg font-bold text-[#543850] mb-1">เปลี่ยนรูปภาพชุดเช่า</h3>
+            <p id="editPhotoOutfitTitle" class="text-xs text-[#82637e] mb-4">อัปโหลดรูปจริงจากเครื่องหรือวางลิงก์รูปภาพใหม่</p>
+
+            <form onsubmit="saveEditedPhoto(event)" class="space-y-4">
+                <input type="hidden" id="editPhotoOutfitId">
+                <div>
+                    <label class="block text-xs font-semibold text-[#543850] mb-1.5">1. เลือกรูปจากเครื่อง (ย่อขนาดอัตโนมัติ)</label>
+                    <input type="file" id="editPhotoFileInput" accept="image/*" onchange="handleEditPhotoFileSelect(event)" class="w-full text-xs text-[#543850] file:mr-3 file:py-2 file:px-3.5 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-[#f3e3f0] file:text-[#543850] hover:file:bg-[#e5cde0] cursor-pointer">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-[#543850] mb-1.5">2. หรือวางลิงก์รูปภาพ (Image URL)</label>
+                    <input type="url" id="editPhotoUrlInput" placeholder="https://..." class="w-full px-3.5 py-2 rounded-xl border border-[#d6c8d4] text-sm focus:outline-none focus:ring-2 focus:ring-[#b58eb0]">
+                </div>
+                <div id="editPhotoPreviewBox" class="hidden w-32 h-32 mx-auto rounded-2xl overflow-hidden border border-[#ebd7e6] bg-[#fcf6fa]">
+                    <img id="editPhotoPreviewImg" src="" alt="Preview" class="w-full h-full object-cover">
+                </div>
+                <div class="flex gap-2 pt-2">
+                    <button type="button" onclick="resetOutfitDefaultGraphic()" class="px-3 py-2 rounded-xl bg-gray-100 hover:bg-gray-200 text-gray-600 text-xs font-medium cursor-pointer">
+                        ใช้ภาพประกอบเดิม
+                    </button>
+                    <button type="submit" class="flex-1 py-2.5 px-4 rounded-xl bg-[#543850] hover:bg-[#3d263a] text-white text-xs sm:text-sm font-semibold shadow-md cursor-pointer">
+                        บันทึกรูปภาพเรียลไทม์
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Vanilla JavaScript Application Logic (Zero blocking module dependencies) -->
+    <script>
+        // Storage Keys & BroadcastChannel for Instant Cross-Tab Real-time Sync
+        const STORAGE_OUTFITS_KEY = 'jiwliwcamera_outfits_v1';
+        const STORAGE_BOOKINGS_KEY = 'jiwliwcamera_bookings_v1';
+        let syncChannel = null;
+        try {
+            if ('BroadcastChannel' in window) {
+                syncChannel = new BroadcastChannel('jiwliwcamera_realtime_channel');
+            }
+        } catch (e) {
+            console.warn('BroadcastChannel unavailable:', e);
+        }
+
+        // Global App State
+        let isAdminMode = false;
+        let catalogFilter = 'all';
+        let outfits = [];
+        let bookings = [];
+        let selectedPackageDays = 1;
+        let latestSlipText = '';
+        let pendingNewOutfitImageData = '';
+        let pendingEditOutfitImageData = '';
+
+        // Default 3 Catalog Outfits matching the JIWLIWCAMERA posters
+        const DEFAULT_CATALOG_OUTFITS = [
+            {
+                id: 'featured-shein-offshoulder-grey',
+                name: 'ปาดไหล่ไหมพรม ไซร้ S อก 28-34',
+                brand: 'SHEIN',
+                description: 'เสื้อครอปแขนยาวเปิดไหล่ผ้าร่องไหมพรมสีเทาเข้ม ทรงสวยเข้ารูป แมทช์ง่าย ใส่ถ่ายรูปขึ้นกล้องสุดๆ',
+                price1: 49,
+                price3: 99,
+                price5: 159,
+                imageUrl: '',
+                illustrationType: 'offshoulder-grey',
+                isFeatured: true,
+                sortOrder: 1,
+                createdAt: 1700000003000
+            },
+            {
+                id: 'featured-bikini-3pcs-plaid',
+                name: 'บิกินี่ 3 ชิ้น กางเกงไซร้ S บิกินี่ปรับสายได้',
+                brand: 'LORA BRA',
+                description: 'ชุดบิกินี่ลายตารางโทนน้ำตาลเข้ม-ชมพูตุ่น 3 ชิ้น (บราสายผูกปรับได้ + กางเกงเอวสูงไซร้ S + ชิ้นเสริมเข้าชุด)',
+                price1: 69,
+                price3: 139,
+                price5: 189,
+                imageUrl: '',
+                illustrationType: 'bikini-plaid',
+                isFeatured: true,
+                sortOrder: 2,
+                createdAt: 1700000002000
+            },
+            {
+                id: 'featured-cherry-dress-cardigan',
+                name: 'เดรสเชอร์รี่ + เสื้อคลุม ฟรีไซร้',
+                brand: 'CHERRY SET',
+                description: 'มินิเดรสสายเดี่ยวสีครีมลายเชอร์รี่เล็กๆ แต่งโบว์สีแดงและชายลูกไม้ขาว มาพร้อมเสื้อคลุมคาร์ดิแกนครอปแขนยาวสีแดงไวน์ (ฟรีไซร้)',
+                price1: 69,
+                price3: 139,
+                price5: 189,
+                imageUrl: '',
+                illustrationType: 'cherry-dress',
+                isFeatured: true,
+                sortOrder: 3,
+                createdAt: 1700000001000
+            }
+        ];
+
+        // Safe Lucide Icon Refresh Helper
+        function refreshIcons() {
+            try {
+                if (window.lucide && typeof window.lucide.createIcons === 'function') {
+                    window.lucide.createIcons();
+                }
+            } catch (e) {
+                console.warn('Lucide render warning:', e);
+            }
+        }
+
+        // Custom SVG Illustrations tailored to each of the 3 JIWLIWCAMERA outfits
+        function getGarmentIllustrationSVG(type) {
+            if (type === 'bikini-plaid') {
+                return `
+                <div class="w-full h-full bg-[#f5efe9] flex items-center justify-center p-4 relative overflow-hidden">
+                    <svg viewBox="0 0 260 240" class="w-48 h-48 drop-shadow-md transition-transform duration-300 group-hover:scale-105">
+                        <defs>
+                            <pattern id="plaidBrownPink" width="16" height="16" patternUnits="userSpaceOnUse">
+                                <rect width="16" height="16" fill="#4f3b42"/>
+                                <path d="M0 4 H16 M0 12 H16 M4 0 V16 M12 0 V16" stroke="#c89ea8" stroke-width="1.3" opacity="0.65"/>
+                                <path d="M0 8 H16 M8 0 V16" stroke="#f2dce2" stroke-width="0.6" opacity="0.5"/>
+                            </pattern>
+                        </defs>
+                        <path d="M98 48 C92 22, 82 18, 76 28 M162 48 C168 22, 178 18, 184 28" fill="none" stroke="#4f3b42" stroke-width="2" stroke-linecap="round"/>
+                        <path d="M74 96 Q130 104 186 96" fill="none" stroke="#4f3b42" stroke-width="2"/>
+                        <path d="M98 46 L74 96 Q102 102 126 94 Z" fill="url(#plaidBrownPink)" stroke="#3b2a30" stroke-width="1.5" stroke-linejoin="round"/>
+                        <path d="M162 46 L186 96 Q158 102 134 94 Z" fill="url(#plaidBrownPink)" stroke="#3b2a30" stroke-width="1.5" stroke-linejoin="round"/>
+                        <path d="M126 94 Q118 112 114 120 M134 94 Q142 112 146 120" fill="none" stroke="#4f3b42" stroke-width="1.8" stroke-linecap="round"/>
+                        <path d="M78 134 Q105 142 130 144 Q155 142 182 134 L190 166 Q162 184 144 214 L116 214 Q98 184 70 166 Z" fill="url(#plaidBrownPink)" stroke="#3b2a30" stroke-width="1.5" stroke-linejoin="round"/>
+                        <path d="M123 145 L130 162 L137 145 Z" fill="#f5efe9" stroke="#3b2a30" stroke-width="1.2"/>
+                        <path d="M74 148 Q62 158 60 172 M186 148 Q198 158 200 172" fill="none" stroke="#c89ea8" stroke-width="1.8" stroke-linecap="round"/>
+                    </svg>
+                    <span class="absolute bottom-2.5 right-3 text-[10px] tracking-widest uppercase px-2 py-0.5 rounded-full bg-white/85 text-[#6d4967] font-medium">
+                        3-Piece Plaid Set
+                    </span>
+                </div>`;
+            }
+
+            if (type === 'cherry-dress') {
+                return `
+                <div class="w-full h-full bg-[#f6f0ea] flex items-center justify-center p-4 relative overflow-hidden">
+                    <svg viewBox="0 0 260 240" class="w-48 h-48 drop-shadow-md transition-transform duration-300 group-hover:scale-105">
+                        <g transform="translate(-14, 0)">
+                            <path d="M76 34 L76 62 M132 34 L132 62" stroke="#b91c1c" stroke-width="2" stroke-linecap="round"/>
+                            <path d="M70 62 L138 62 L156 184 L52 184 Z" fill="#fdf8ed" stroke="#e5dec9" stroke-width="1.5"/>
+                            <path d="M52 184 L156 184 L160 198 Q152 204 144 198 Q136 204 128 198 Q120 204 112 198 Q104 204 96 198 Q88 204 80 198 Q72 204 64 198 Q56 204 48 198 Z" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2"/>
+                            <path d="M70 64 L138 64" stroke="#b91c1c" stroke-width="2.5"/>
+                            <circle cx="104" cy="65" r="3" fill="#b91c1c"/>
+                            <path d="M104 65 Q92 56 96 68 Z M104 65 Q116 56 112 68 Z" fill="#dc2626"/>
+                            <path d="M104 65 Q96 84 92 96 M104 65 Q112 84 116 96" fill="none" stroke="#b91c1c" stroke-width="1.8" stroke-linecap="round"/>
+                            <g fill="#dc2626">
+                                <circle cx="84" cy="92" r="2.2"/><circle cx="88" cy="94" r="2.2"/>
+                                <circle cx="122" cy="102" r="2.2"/><circle cx="126" cy="104" r="2.2"/>
+                                <circle cx="96" cy="126" r="2.2"/><circle cx="100" cy="128" r="2.2"/>
+                                <circle cx="76" cy="152" r="2.2"/><circle cx="80" cy="154" r="2.2"/>
+                                <circle cx="128" cy="156" r="2.2"/><circle cx="132" cy="158" r="2.2"/>
+                            </g>
+                        </g>
+                        <g transform="translate(18, 12)">
+                            <path d="M138 66 L116 172 L134 175 L150 96 Z" fill="#881337" stroke="#680d29" stroke-width="1.4"/>
+                            <path d="M198 66 L220 172 L202 175 L186 96 Z" fill="#881337" stroke="#680d29" stroke-width="1.4"/>
+                            <path d="M138 66 L198 66 L194 122 Q176 122 168 102 Q160 122 142 122 Z" fill="#9f1239" stroke="#680d29" stroke-width="1.4"/>
+                        </g>
+                    </svg>
+                    <span class="absolute bottom-2.5 right-3 text-[10px] tracking-widest uppercase px-2 py-0.5 rounded-full bg-white/85 text-[#881337] font-medium">
+                        Cherry Dress + Cardigan
+                    </span>
+                </div>`;
+            }
+
+            // Default: Charcoal Grey Off-Shoulder Ribbed Knit Top
+            return `
+            <div class="w-full h-full bg-[#f4ede8] flex items-center justify-center p-4 relative overflow-hidden">
+                <svg viewBox="0 0 260 240" class="w-48 h-48 drop-shadow-md transition-transform duration-300 group-hover:scale-105">
+                    <defs>
+                        <linearGradient id="knitGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                            <stop offset="0%" stop-color="#4e5255"/>
+                            <stop offset="50%" stop-color="#64686c"/>
+                            <stop offset="100%" stop-color="#4a4e51"/>
+                        </linearGradient>
+                        <pattern id="ribPattern" width="4" height="10" patternUnits="userSpaceOnUse">
+                            <line x1="1" y1="0" x2="1" y2="10" stroke="#3b3e40" stroke-width="1.2" opacity="0.45"/>
+                        </pattern>
+                    </defs>
+                    <path d="M52 58 L28 212 C28 216, 56 218, 60 212 L75 95 Z" fill="url(#knitGrad)" stroke="#3e4144" stroke-width="1.5"/>
+                    <path d="M52 58 L28 212 C28 216, 56 218, 60 212 L75 95 Z" fill="url(#ribPattern)"/>
+                    <path d="M208 58 L232 212 C232 216, 204 218, 200 212 L185 95 Z" fill="url(#knitGrad)" stroke="#3e4144" stroke-width="1.5"/>
+                    <path d="M208 58 L232 212 C232 216, 204 218, 200 212 L185 95 Z" fill="url(#ribPattern)"/>
+                    <path d="M72 65 L188 65 L180 148 C150 152, 110 152, 80 148 Z" fill="url(#knitGrad)" stroke="#3e4144" stroke-width="1.5"/>
+                    <path d="M72 65 L188 65 L180 148 C150 152, 110 152, 80 148 Z" fill="url(#ribPattern)"/>
+                    <path d="M46 34 C95 30, 165 30, 214 34 L218 68 C165 64, 95 64, 42 68 Z" fill="#585c60" stroke="#3b3e40" stroke-width="1.5"/>
+                    <path d="M46 34 C95 30, 165 30, 214 34 L218 68 C165 64, 95 64, 42 68 Z" fill="url(#ribPattern)"/>
+                    <path d="M88 86 Q112 96 130 85 Q148 96 172 86" fill="none" stroke="#3c3f42" stroke-width="1.5" opacity="0.5"/>
+                </svg>
+                <span class="absolute bottom-2.5 right-3 text-[10px] tracking-widest uppercase px-2 py-0.5 rounded-full bg-white/80 text-[#6d4967] font-medium">
+                    Charcoal Knit
+                </span>
+            </div>`;
+        }
+
+        // Compress & Convert Uploaded File to Data URL
+        function compressImageFileToDataURL(file, maxWidth = 650, quality = 0.82) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    const img = new Image();
+                    img.onload = () => {
+                        const canvas = document.createElement('canvas');
+                        let width = img.width;
+                        let height = img.height;
+                        if (width > maxWidth) {
+                            height = Math.round((height * maxWidth) / width);
+                            width = maxWidth;
+                        }
+                        canvas.width = width;
+                        canvas.height = height;
+                        const ctx = canvas.getContext('2d');
+                        ctx.drawImage(img, 0, 0, width, height);
+                        resolve(canvas.toDataURL('image/jpeg', quality));
+                    };
+                    img.onerror = reject;
+                    img.src = e.target.result;
+                };
+                reader.onerror = reject;
+                reader.readAsDataURL(file);
+            });
+        }
+
+        // Load & Save State with Real-time Broadcast
+        function loadStateFromStorage() {
+            try {
+                const savedOutfits = localStorage.getItem(STORAGE_OUTFITS_KEY);
+                if (savedOutfits) {
+                    const parsed = JSON.parse(savedOutfits);
+                    if (Array.isArray(parsed) && parsed.length > 0) {
+                        outfits = parsed;
+                    } else {
+                        outfits = JSON.parse(JSON.stringify(DEFAULT_CATALOG_OUTFITS));
+                    }
+                } else {
+                    outfits = JSON.parse(JSON.stringify(DEFAULT_CATALOG_OUTFITS));
+                }
+
+                const savedBookings = localStorage.getItem(STORAGE_BOOKINGS_KEY);
+                if (savedBookings) {
+                    const parsedB = JSON.parse(savedBookings);
+                    bookings = Array.isArray(parsedB) ? parsedB : [];
+                } else {
+                    bookings = [];
+                }
+            } catch (e) {
+                console.warn('Storage read error, using defaults:', e);
+                outfits = JSON.parse(JSON.stringify(DEFAULT_CATALOG_OUTFITS));
+                bookings = [];
+            }
+
+            // Sort outfits and bookings cleanly
+            sortDataInMemory();
+        }
+
+        function sortDataInMemory() {
+            outfits.sort((a, b) => {
+                const orderA = a.sortOrder || 999;
+                const orderB = b.sortOrder || 999;
+                if (orderA !== orderB) return orderA - orderB;
+                return (b.createdAt || 0) - (a.createdAt || 0);
+            });
+            bookings.sort((a, b) => {
+                if (a.startDate !== b.startDate) {
+                    return a.startDate.localeCompare(b.startDate);
+                }
+                return (b.createdAt || 0) - (a.createdAt || 0);
+            });
+        }
+
+        function saveStateAndBroadcast() {
+            sortDataInMemory();
+            try {
+                localStorage.setItem(STORAGE_OUTFITS_KEY, JSON.stringify(outfits));
+                localStorage.setItem(STORAGE_BOOKINGS_KEY, JSON.stringify(bookings));
+            } catch (e) {
+                console.warn('LocalStorage quota/write warning:', e);
+            }
+            if (syncChannel) {
+                try {
+                    syncChannel.postMessage({ type: 'SYNC_UPDATE', timestamp: Date.now() });
+                } catch (e) {}
+            }
+            renderAll();
+        }
+
+        // Listen for cross-tab real-time updates
+        if (syncChannel) {
+            syncChannel.onmessage = (event) => {
+                if (event.data && event.data.type === 'SYNC_UPDATE') {
+                    loadStateFromStorage();
+                    renderAll();
+                    const modal = document.getElementById('bookingModal');
+                    if (modal && !modal.classList.contains('hidden')) {
+                        const activeOutfitId = document.getElementById('bookingOutfitId').value;
+                        updateModalBookedDatesList(activeOutfitId);
+                        updateBookingDates();
+                    }
+                }
+            };
+        }
+
+        window.addEventListener('storage', (e) => {
+            if (e.key === STORAGE_OUTFITS_KEY || e.key === STORAGE_BOOKINGS_KEY) {
+                loadStateFromStorage();
+                renderAll();
+            }
+        });
+
+        // Date Utility Functions
+        function getTodayDateString() {
+            const now = new Date();
+            const y = now.getFullYear();
+            const m = String(now.getMonth() + 1).padStart(2, '0');
+            const d = String(now.getDate()).padStart(2, '0');
+            return `${y}-${m}-${d}`;
+        }
+
+        function addDays(dateStr, days) {
+            const [y, m, d] = dateStr.split('-').map(Number);
+            const date = new Date(y, m - 1, d);
+            date.setDate(date.getDate() + days);
+            const ny = date.getFullYear();
+            const nm = String(date.getMonth() + 1).padStart(2, '0');
+            const nd = String(date.getDate()).padStart(2, '0');
+            return `${ny}-${nm}-${nd}`;
+        }
+
+        function formatThaiDate(dateStr) {
+            if (!dateStr) return '-';
+            const months = ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'];
+            const [y, m, d] = dateStr.split('-').map(Number);
+            return `${d} ${months[m - 1]} ${y + 543}`;
+        }
+
+        function isDateRangeOverlap(start1, end1, start2, end2) {
+            return start1 <= end2 && end1 >= start2;
+        }
+
+        function getActiveBookingsForOutfit(outfitId) {
+            return bookings.filter(b => b.outfitId === outfitId && b.status !== 'คืนชุดแล้ว' && b.status !== 'ยกเลิก');
+        }
+
+        function isOutfitRentedToday(outfitId) {
+            const today = getTodayDateString();
+            const active = getActiveBookingsForOutfit(outfitId);
+            return active.some(b => isDateRangeOverlap(today, today, b.startDate, b.endDate));
+        }
+
+        // Render Outfit Catalog Cards
+        function renderCatalog() {
+            const grid = document.getElementById('catalogGrid');
+            if (!grid) return;
+
+            const filteredOutfits = outfits.filter(item => {
+                if (catalogFilter === 'available') {
+                    return !isOutfitRentedToday(item.id);
+                }
+                return true;
+            });
+
+            if (filteredOutfits.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-full bg-white/80 rounded-3xl p-10 text-center border border-[#ebd7e6]">
+                        <p class="text-[#82637e] text-sm">ยังไม่มีชุดที่ว่างในหมวดนี้ ลองดูรายการทั้งหมดนะคะ</p>
+                    </div>`;
+                return;
+            }
+
+            grid.innerHTML = filteredOutfits.map(item => {
+                const activeQueues = getActiveBookingsForOutfit(item.id);
+                const rentedToday = isOutfitRentedToday(item.id);
+
+                let statusBadge = '';
+                if (rentedToday) {
+                    statusBadge = `
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-rose-50 text-rose-600 border border-rose-200">
+                            <span class="w-2 h-2 rounded-full bg-rose-500 animate-pulse"></span>
+                            กำลังถูกเช่าวันนี้ (จองล่วงหน้าได้)
+                        </span>`;
+                } else {
+                    statusBadge = `
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                            <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                            ว่างพร้อมเช่าวันนี้
+                        </span>`;
+                }
+
+                const queueCountBadge = activeQueues.length > 0
+                    ? `<span class="text-[11px] font-medium px-2.5 py-1 rounded-full bg-[#f6ebf3] text-[#6d4967]">มีคิวจอง ${activeQueues.length} คิว</span>`
+                    : `<span class="text-[11px] font-medium px-2.5 py-1 rounded-full bg-gray-100 text-gray-500">คิวว่างโล่ง</span>`;
+
+                const imageSection = item.imageUrl
+                    ? `<img src="${item.imageUrl}" alt="${item.name}" onerror="this.src='https://placehold.co/400x400/f4ede8/543850?text=JIWLIWCAMERA'" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105">`
+                    : getGarmentIllustrationSVG(item.illustrationType);
+
+                const adminCardBtns = isAdminMode ? `
+                    <div class="flex items-center gap-1">
+                        <button type="button" onclick="openEditPhotoModal('${item.id}')" title="เปลี่ยนรูปภาพชุดนี้" class="px-2.5 py-1 rounded-full bg-[#f3e3f0] hover:bg-[#e5cde0] text-[#543850] text-[11px] font-semibold transition flex items-center gap-1 cursor-pointer">
+                            <i data-lucide="image-plus" class="w-3.5 h-3.5"></i>
+                            <span>เปลี่ยนรูป</span>
+                        </button>
+                        ${!item.isFeatured ? `
+                        <button type="button" onclick="deleteOutfit('${item.id}')" title="ลบชุดนี้" class="p-1.5 rounded-full bg-rose-50 hover:bg-rose-100 text-rose-600 transition cursor-pointer">
+                            <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                        </button>` : ''}
+                    </div>` : '';
+
+                return `
+                <article class="group bg-white/95 backdrop-blur-md rounded-[2rem] p-5 sm:p-6 border border-[#ebd7e6] shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between relative overflow-hidden">
+                    <!-- Top Status Row -->
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                        ${statusBadge}
+                        <div class="flex items-center gap-1.5">
+                            ${queueCountBadge}
+                            ${adminCardBtns}
+                        </div>
+                    </div>
+
+                    <!-- Main Card Content: Garment Preview + Poster Price Pills -->
+                    <div class="grid grid-cols-1 sm:grid-cols-12 gap-5 items-center">
+                        <!-- Rounded Square Garment Preview matching the poster -->
+                        <div onclick="openBookingModal('${item.id}', 1)" class="sm:col-span-5 aspect-square rounded-[1.75rem] overflow-hidden border border-[#e6d8cf] shadow-inner relative cursor-pointer">
+                            ${imageSection}
+                        </div>
+
+                        <!-- Details & Stitched Price Pills -->
+                        <div class="sm:col-span-7 space-y-3">
+                            <div>
+                                <div class="flex items-center justify-between gap-2 mb-1">
+                                    <span class="pill-stitched px-3.5 py-0.5 rounded-full text-[11px] font-bold tracking-widest uppercase">
+                                        ${item.brand || 'JIWLIW'}
+                                    </span>
+                                    ${item.isFeatured ? '<span class="text-[11px] text-[#8c5883] font-medium">★ ชุดแนะนำของร้าน</span>' : ''}
+                                </div>
+                                <h3 onclick="openBookingModal('${item.id}', 1)" class="text-lg sm:text-xl font-bold text-[#543850] leading-snug mt-1.5 cursor-pointer hover:text-[#8c5883] transition">
+                                    ${item.name}
+                                </h3>
+                                <p class="text-xs text-[#82637e] mt-1 line-clamp-2">
+                                    ${item.description || 'ชุดพร้อมเช่า สภาพใหม่ สะอาด อบฆ่าเชื้อเรียบร้อยก่อนส่งถึงมือลูกค้าค่ะ'}
+                                </p>
+                            </div>
+
+                            <!-- Poster-Style Stitched Price Pills (1 DAY / 3 DAY / 5 DAY) -->
+                            <div class="space-y-2 pt-1">
+                                <button type="button" onclick="openBookingModal('${item.id}', 1)" class="w-full pill-stitched py-2 px-4 rounded-full flex items-center justify-between text-xs sm:text-sm font-bold tracking-wider">
+                                    <span>1 DAY</span>
+                                    <span>${item.price1} BATH</span>
+                                </button>
+                                <button type="button" onclick="openBookingModal('${item.id}', 3)" class="w-full pill-stitched py-2 px-4 rounded-full flex items-center justify-between text-xs sm:text-sm font-bold tracking-wider">
+                                    <span>3 DAY</span>
+                                    <span>${item.price3} BATH</span>
+                                </button>
+                                <button type="button" onclick="openBookingModal('${item.id}', 5)" class="w-full pill-stitched py-2 px-4 rounded-full flex items-center justify-between text-xs sm:text-sm font-bold tracking-wider">
+                                    <span>5 DAY</span>
+                                    <span>${item.price5} BATH</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card Footer Action -->
+                    <div class="mt-5 pt-4 border-t border-pink-100/80 flex items-center justify-between gap-3">
+                        <div class="text-xs text-[#82637e]">
+                            ${activeQueues.length > 0 
+                                ? `คิวถัดไป: <span class="font-semibold text-[#543850]">${formatThaiDate(activeQueues[0].startDate)}</span>` 
+                                : 'พร้อมส่ง / นัดรับได้ทันที'}
+                        </div>
+                        <button type="button" onclick="openBookingModal('${item.id}', 1)" class="px-5 py-2.5 rounded-2xl bg-[#543850] hover:bg-[#3c2539] text-white text-xs sm:text-sm font-semibold shadow-md transition flex items-center gap-2 cursor-pointer">
+                            <i data-lucide="calendar-plus" class="w-4 h-4"></i>
+                            <span>เช็กวันว่าง & จองคิว</span>
+                        </button>
+                    </div>
+                </article>`;
+            }).join('');
+
+            refreshIcons();
+        }
+
+        // Render Live Rental Queue Table
+        function renderQueueTable() {
+            const container = document.getElementById('queueListContainer');
+            if (!container) return;
+
+            const filterVal = document.getElementById('queueOutfitFilter').value;
+            const activeCount = bookings.filter(b => b.status !== 'คืนชุดแล้ว' && b.status !== 'ยกเลิก').length;
+            document.getElementById('activeQueueBadge').textContent = activeCount;
+
+            const filtered = bookings.filter(b => filterVal === 'all' || b.outfitId === filterVal);
+
+            if (filtered.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-10 bg-[#fcf7fa] rounded-2xl border border-dashed border-[#d6c8d4]">
+                        <i data-lucide="sparkles" class="w-8 h-8 text-[#c7a8c2] mx-auto mb-2"></i>
+                        <p class="text-sm font-medium text-[#543850]">ยังไม่มีรายการจองคิวในขณะนี้</p>
+                        <p class="text-xs text-[#82637e] mt-1">ชุดว่างพร้อมให้คุณกดจองเป็นคิวแรกได้เลยค่ะ!</p>
+                    </div>`;
+                refreshIcons();
+                return;
+            }
+
+            container.innerHTML = filtered.map(b => {
+                let statusPill = '';
+                if (b.status === 'รอยืนยัน') {
+                    statusPill = `<span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-50 text-amber-700 border border-amber-200">รอยืนยันคิว</span>`;
+                } else if (b.status === 'กำลังเช่า') {
+                    statusPill = `<span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-pink-50 text-pink-700 border border-pink-200">กำลังเช่าชุด</span>`;
+                } else if (b.status === 'คืนชุดแล้ว') {
+                    statusPill = `<span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">คืนชุดเรียบร้อย</span>`;
+                } else {
+                    statusPill = `<span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-gray-100 text-gray-600">${b.status}</span>`;
+                }
+
+                const displayCustomer = isAdminMode
+                    ? `${b.customerName} (${b.customerSocial} • ${b.customerPhone})`
+                    : `คุณ${b.customerName} (${b.deliveryMethod})`;
+
+                const adminControls = isAdminMode ? `
+                    <div class="flex flex-wrap items-center gap-1.5 mt-2 sm:mt-0 pt-2 sm:pt-0 border-t sm:border-t-0 border-pink-100">
+                        <select onchange="updateBookingStatus('${b.id}', this.value)" class="px-2.5 py-1 rounded-lg border border-[#d6c8d4] bg-white text-xs font-medium text-[#543850] cursor-pointer">
+                            <option value="รอยืนยัน" ${b.status === 'รอยืนยัน' ? 'selected' : ''}>รอยืนยัน</option>
+                            <option value="กำลังเช่า" ${b.status === 'กำลังเช่า' ? 'selected' : ''}>กำลังเช่า</option>
+                            <option value="คืนชุดแล้ว" ${b.status === 'คืนชุดแล้ว' ? 'selected' : ''}>คืนชุดแล้ว</option>
+                        </select>
+                        <button type="button" onclick="deleteBooking('${b.id}')" title="ลบคิวนี้" class="p-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 transition cursor-pointer">
+                            <i data-lucide="trash-2" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                ` : '';
+
+                return `
+                <div class="p-4 rounded-2xl bg-[#fcf7fa] hover:bg-[#f8eff5] border border-[#ebd7e6] transition flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div class="space-y-1">
+                        <div class="flex flex-wrap items-center gap-2">
+                            ${statusPill}
+                            <span class="text-sm font-bold text-[#543850]">${b.outfitName}</span>
+                            <span class="text-xs px-2 py-0.5 rounded-md bg-white border border-[#d6c8d4] text-[#6d4967] font-medium">
+                                แพ็กเกจ ${b.days} วัน (${b.totalPrice}฿)
+                            </span>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-[#82637e]">
+                            <span class="flex items-center gap-1 font-medium text-[#543850]">
+                                <i data-lucide="calendar" class="w-3.5 h-3.5 text-[#8c5883]"></i>
+                                ${formatThaiDate(b.startDate)} — ${formatThaiDate(b.endDate)}
+                            </span>
+                            <span class="flex items-center gap-1">
+                                <i data-lucide="user" class="w-3.5 h-3.5 text-[#8c5883]"></i>
+                                ${displayCustomer}
+                            </span>
+                        </div>
+                    </div>
+                    ${adminControls}
+                </div>`;
+            }).join('');
+
+            refreshIcons();
+        }
+
+        function updateOutfitFilterDropdown() {
+            const select = document.getElementById('queueOutfitFilter');
+            if (!select) return;
+            const currentVal = select.value;
+            select.innerHTML = `<option value="all">แสดงคิวทุกชุดในร้าน (${outfits.length} ชุด)</option>` +
+                outfits.map(o => `<option value="${o.id}">${o.name}</option>`).join('');
+            if (outfits.some(o => o.id === currentVal)) {
+                select.value = currentVal;
+            }
+        }
+
+        function renderAll() {
+            updateOutfitFilterDropdown();
+            renderCatalog();
+            renderQueueTable();
+        }
+
+        // UI Event Handlers
+        function toggleAdminMode() {
+            isAdminMode = !isAdminMode;
+            const panel = document.getElementById('adminPanel');
+            const label = document.getElementById('adminBtnLabel');
+            const btn = document.getElementById('toggleAdminBtn');
+
+            if (isAdminMode) {
+                panel.classList.remove('hidden');
+                label.textContent = 'กำลังเปิดโหมดร้านค้า';
+                btn.classList.add('bg-[#543850]', 'text-white');
+                btn.classList.remove('bg-white', 'text-[#543850]');
+                showToast("เข้าสู่โหมดจัดการร้านค้าเรียลไทม์แล้ว", "info");
+            } else {
+                panel.classList.add('hidden');
+                label.textContent = 'โหมดร้านค้า';
+                btn.classList.remove('bg-[#543850]', 'text-white');
+                btn.classList.add('bg-white', 'text-[#543850]');
+            }
+            renderAll();
+        }
+
+        function setCatalogFilter(filter) {
+            catalogFilter = filter;
+            const btnAll = document.getElementById('filterAll');
+            const btnAvail = document.getElementById('filterAvailable');
+            if (filter === 'all') {
+                btnAll.className = "px-3.5 py-1.5 rounded-full text-xs font-medium bg-[#543850] text-white transition cursor-pointer";
+                btnAvail.className = "px-3.5 py-1.5 rounded-full text-xs font-medium bg-white text-[#543850] border border-[#d6c8d4] hover:bg-pink-50 transition cursor-pointer";
+            } else {
+                btnAvail.className = "px-3.5 py-1.5 rounded-full text-xs font-medium bg-[#543850] text-white transition cursor-pointer";
+                btnAll.className = "px-3.5 py-1.5 rounded-full text-xs font-medium bg-white text-[#543850] border border-[#d6c8d4] hover:bg-pink-50 transition cursor-pointer";
+            }
+            renderCatalog();
+        }
+
+        function scrollToSection(id) {
+            const el = document.getElementById(id);
+            if (el) el.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Booking Modal Handlers
+        function openBookingModal(outfitId, defaultDays = 1) {
+            const outfit = outfits.find(o => o.id === outfitId);
+            if (!outfit) return;
+
+            document.getElementById('bookingOutfitId').value = outfit.id;
+            document.getElementById('modalOutfitTitle').textContent = outfit.name;
+            document.getElementById('modalOutfitBrand').textContent = `แบรนด์: ${outfit.brand || 'SHEIN'}`;
+
+            document.getElementById('pkgPrice1').textContent = `${outfit.price1} BATH`;
+            document.getElementById('pkgPrice3').textContent = `${outfit.price3} BATH`;
+            document.getElementById('pkgPrice5').textContent = `${outfit.price5} BATH`;
+
+            const startDateInput = document.getElementById('bookingStartDate');
+            if (!startDateInput.value) {
+                startDateInput.value = getTodayDateString();
+            }
+
+            updateModalBookedDatesList(outfit.id);
+            selectPackage(defaultDays);
+
+            const modal = document.getElementById('bookingModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            refreshIcons();
+        }
+
+        function closeBookingModal() {
+            const modal = document.getElementById('bookingModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function updateModalBookedDatesList(outfitId) {
+            const active = getActiveBookingsForOutfit(outfitId);
+            const listEl = document.getElementById('modalBookedDatesList');
+            if (active.length === 0) {
+                listEl.innerHTML = `<span class="text-emerald-600 font-medium">ยังไม่มีคิวจอง ว่างพร้อมเช่าทุกวันค่ะ ✨</span>`;
+            } else {
+                listEl.innerHTML = active.map(b => `
+                    <span class="px-2 py-0.5 rounded-md bg-rose-100/80 text-rose-700 font-medium">
+                        ${formatThaiDate(b.startDate)} - ${formatThaiDate(b.endDate)}
+                    </span>
+                `).join('');
+            }
+        }
+
+        function selectPackage(days) {
+            selectedPackageDays = days;
+            [1, 3, 5].forEach(d => {
+                const btn = document.getElementById(`pkgBtn${d}`);
+                if (btn) {
+                    if (d === days) {
+                        btn.classList.add('active');
+                    } else {
+                        btn.classList.remove('active');
+                    }
+                }
+            });
+            updateBookingDates();
+        }
+
+        function updateBookingDates() {
+            const outfitId = document.getElementById('bookingOutfitId').value;
+            const outfit = outfits.find(o => o.id === outfitId);
+            const startDate = document.getElementById('bookingStartDate').value;
+            if (!outfit || !startDate) return;
+
+            const endDate = addDays(startDate, selectedPackageDays);
+            document.getElementById('bookingEndDateDisplay').value = `${formatThaiDate(endDate)} (เช่า ${selectedPackageDays} วัน)`;
+
+            const price = selectedPackageDays === 1 ? outfit.price1 : (selectedPackageDays === 3 ? outfit.price3 : outfit.price5);
+            document.getElementById('modalTotalPrice').textContent = `${price} บาท`;
+
+            const activeBookings = getActiveBookingsForOutfit(outfitId);
+            const conflict = activeBookings.find(b => isDateRangeOverlap(startDate, endDate, b.startDate, b.endDate));
+
+            const alertBox = document.getElementById('availabilityStatusAlert');
+            const submitBtn = document.getElementById('confirmBookingBtn');
+
+            if (conflict) {
+                alertBox.className = "p-3 rounded-xl text-xs font-medium flex items-center gap-2 bg-rose-50 text-rose-700 border border-rose-200";
+                alertBox.innerHTML = `<i data-lucide="alert-circle" class="w-4 h-4 shrink-0"></i><span>วันที่เลือกชนกับคิว (${formatThaiDate(conflict.startDate)} - ${formatThaiDate(conflict.endDate)}) กรุณาเปลี่ยนวันเริ่มเช่าค่ะ</span>`;
+                submitBtn.disabled = true;
+            } else {
+                alertBox.className = "p-3 rounded-xl text-xs font-medium flex items-center gap-2 bg-emerald-50 text-emerald-700 border border-emerald-200";
+                alertBox.innerHTML = `<i data-lucide="check-circle-2" class="w-4 h-4 shrink-0"></i><span>ช่วงวันที่เลือกว่างพร้อมให้เช่า! กดยืนยันจองคิวได้เลยค่ะ</span>`;
+                submitBtn.disabled = false;
+            }
+            refreshIcons();
+        }
+
+        // Submit Booking
+        function submitBooking(e) {
+            e.preventDefault();
+            const outfitId = document.getElementById('bookingOutfitId').value;
+            const outfit = outfits.find(o => o.id === outfitId);
+            const startDate = document.getElementById('bookingStartDate').value;
+            const endDate = addDays(startDate, selectedPackageDays);
+            const customerName = document.getElementById('customerName').value.trim();
+            const customerSocial = document.getElementById('customerSocial').value.trim();
+            const customerPhone = document.getElementById('customerPhone').value.trim();
+            const deliveryMethod = document.getElementById('deliveryMethod').value;
+
+            if (!outfit || !startDate || !customerName) return;
+
+            const conflict = getActiveBookingsForOutfit(outfitId).find(b => isDateRangeOverlap(startDate, endDate, b.startDate, b.endDate));
+            if (conflict) {
+                showToast("ขออภัย ช่วงวันนี้เพิ่งถูกจองตัดหน้าไป กรุณาเลือกวันใหม่ค่ะ", "error");
+                updateBookingDates();
+                return;
+            }
+
+            const totalPrice = selectedPackageDays === 1 ? outfit.price1 : (selectedPackageDays === 3 ? outfit.price3 : outfit.price5);
+            const bookingCode = 'JW-' + Math.floor(1000 + Math.random() * 9000);
+
+            const newBooking = {
+                id: 'bk-' + Date.now(),
+                bookingCode,
+                outfitId: outfit.id,
+                outfitName: outfit.name,
+                days: selectedPackageDays,
+                totalPrice,
+                startDate,
+                endDate,
+                customerName,
+                customerSocial,
+                customerPhone,
+                deliveryMethod,
+                status: 'รอยืนยัน',
+                createdAt: Date.now()
+            };
+
+            bookings.push(newBooking);
+            saveStateAndBroadcast();
+
+            closeBookingModal();
+            document.getElementById('bookingForm').reset();
+            document.getElementById('bookingStartDate').value = getTodayDateString();
+
+            openSlipModal(newBooking);
+            showToast("จองคิวสำเร็จ! บันทึกลงตารางเรียลไทม์แล้วค่ะ", "success");
+        }
+
+        // Booking Slip Modal
+        function openSlipModal(booking) {
+            const slipEl = document.getElementById('slipContent');
+            slipEl.innerHTML = `
+                <div class="flex justify-between border-b border-pink-100 pb-1.5">
+                    <span class="text-[#82637e]">รหัสการจอง:</span>
+                    <span class="font-bold text-[#543850]">${booking.bookingCode}</span>
+                </div>
+                <div class="flex justify-between">
+                    <span class="text-[#82637e]">ชุดที่เช่า:</span>
+                    <span class="font-semibold text-[#543850] text-right">${booking.outfitName}</span>
+                </div>
+                <div class="flex justify-between">
+                    <span class="text-[#82637e]">แพ็กเกจ:</span>
+                    <span class="font-semibold text-[#543850]">${booking.days} วัน (${booking.totalPrice} บาท)</span>
+                </div>
+                <div class="flex justify-between">
+                    <span class="text-[#82637e]">วันรับชุด:</span>
+                    <span class="font-semibold text-[#543850]">${formatThaiDate(booking.startDate)}</span>
+                </div>
+                <div class="flex justify-between">
+                    <span class="text-[#82637e]">วันคืนชุด:</span>
+                    <span class="font-semibold text-[#543850]">${formatThaiDate(booking.endDate)}</span>
+                </div>
+                <div class="flex justify-between border-t border-pink-100 pt-1.5">
+                    <span class="text-[#82637e]">ผู้เช่า:</span>
+                    <span class="font-semibold text-[#543850]">${booking.customerName} (${booking.customerSocial})</span>
+                </div>
+                <div class="flex justify-between">
+                    <span class="text-[#82637e]">รับชุดแบบ:</span>
+                    <span class="font-medium text-[#543850]">${booking.deliveryMethod}</span>
+                </div>
+            `;
+
+            latestSlipText = `✨ ใบจองคิวร้าน JIWLIWCAMERA (เช่าชุด) ✨
+รหัสจอง: ${booking.bookingCode}
+ชุดที่เช่า: ${booking.outfitName}
+แพ็กเกจ: ${booking.days} วัน (${booking.totalPrice} บาท)
+วันที่รับชุด: ${formatThaiDate(booking.startDate)}
+วันที่คืนชุด: ${formatThaiDate(booking.endDate)}
+ชื่อผู้เช่า: ${booking.customerName} (${booking.customerSocial})
+เบอร์โทร: ${booking.customerPhone}
+วิธีรับชุด: ${booking.deliveryMethod}
+ขอบคุณที่ใช้บริการค่ะ ♡`;
+
+            const modal = document.getElementById('slipModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            refreshIcons();
+        }
+
+        function closeSlipModal() {
+            const modal = document.getElementById('slipModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function copySlipText() {
+            if (!latestSlipText) return;
+            const textarea = document.createElement('textarea');
+            textarea.value = latestSlipText;
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand('copy');
+                showToast("คัดลอกข้อความใบจองเรียบร้อย! นำไปวางส่งแชทร้านได้เลยค่ะ", "success");
+            } catch (err) {
+                showToast("ไม่สามารถคัดลอกอัตโนมัติได้ กรุณาแคปหน้าจอใบจองนะคะ", "error");
+            }
+            document.body.removeChild(textarea);
+        }
+
+        // Admin Actions: File Upload & Photo Editing
+        async function previewNewOutfitFile(e) {
+            const file = e.target.files[0];
+            if (!file) {
+                pendingNewOutfitImageData = '';
+                return;
+            }
+            try {
+                pendingNewOutfitImageData = await compressImageFileToDataURL(file);
+                showToast("โหลดรูปภาพจากเครื่องพร้อมเพิ่มชุดแล้วค่ะ", "info");
+            } catch (err) {
+                console.error("Image compress error:", err);
+                showToast("ไม่สามารถอ่านไฟล์รูปภาพได้", "error");
+            }
+        }
+
+        function openEditPhotoModal(outfitId) {
+            const outfit = outfits.find(o => o.id === outfitId);
+            if (!outfit) return;
+            pendingEditOutfitImageData = '';
+            document.getElementById('editPhotoOutfitId').value = outfit.id;
+            document.getElementById('editPhotoOutfitTitle').textContent = `ชุด: ${outfit.name}`;
+            document.getElementById('editPhotoFileInput').value = '';
+            document.getElementById('editPhotoUrlInput').value = (outfit.imageUrl && !outfit.imageUrl.startsWith('data:')) ? outfit.imageUrl : '';
+
+            const previewBox = document.getElementById('editPhotoPreviewBox');
+            const previewImg = document.getElementById('editPhotoPreviewImg');
+            if (outfit.imageUrl) {
+                previewImg.src = outfit.imageUrl;
+                previewBox.classList.remove('hidden');
+            } else {
+                previewBox.classList.add('hidden');
+            }
+
+            const modal = document.getElementById('editPhotoModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            refreshIcons();
+        }
+
+        function closeEditPhotoModal() {
+            const modal = document.getElementById('editPhotoModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        async function handleEditPhotoFileSelect(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+            try {
+                pendingEditOutfitImageData = await compressImageFileToDataURL(file);
+                const previewBox = document.getElementById('editPhotoPreviewBox');
+                const previewImg = document.getElementById('editPhotoPreviewImg');
+                previewImg.src = pendingEditOutfitImageData;
+                previewBox.classList.remove('hidden');
+            } catch (err) {
+                showToast("ไม่สามารถอ่านไฟล์รูปภาพได้", "error");
+            }
+        }
+
+        function saveEditedPhoto(e) {
+            e.preventDefault();
+            const outfitId = document.getElementById('editPhotoOutfitId').value;
+            const urlVal = document.getElementById('editPhotoUrlInput').value.trim();
+            const finalImageUrl = pendingEditOutfitImageData || urlVal;
+
+            if (!finalImageUrl) {
+                showToast("กรุณาเลือกไฟล์รูปจากเครื่องหรือวางลิงก์รูปภาพค่ะ", "error");
+                return;
+            }
+
+            const target = outfits.find(o => o.id === outfitId);
+            if (target) {
+                target.imageUrl = finalImageUrl;
+                saveStateAndBroadcast();
+            }
+            closeEditPhotoModal();
+            showToast("อัปเดตรูปภาพจริงขึ้นหน้าร้านเรียลไทม์แล้ว!", "success");
+        }
+
+        function resetOutfitDefaultGraphic() {
+            const outfitId = document.getElementById('editPhotoOutfitId').value;
+            const target = outfits.find(o => o.id === outfitId);
+            if (target) {
+                target.imageUrl = '';
+                saveStateAndBroadcast();
+            }
+            closeEditPhotoModal();
+            showToast("สลับกลับไปใช้ภาพประกอบเริ่มต้นแล้ว", "info");
+        }
+
+        function handleAddOutfit(e) {
+            e.preventDefault();
+            const name = document.getElementById('newOutfitName').value.trim();
+            const brand = document.getElementById('newOutfitBrand').value.trim();
+            const desc = document.getElementById('newOutfitDesc').value.trim();
+            const imageUrlInput = document.getElementById('newOutfitImage').value.trim();
+            const finalImageUrl = pendingNewOutfitImageData || imageUrlInput;
+            const price1 = Number(document.getElementById('newPrice1').value);
+            const price3 = Number(document.getElementById('newPrice3').value);
+            const price5 = Number(document.getElementById('newPrice5').value);
+
+            const newOutfit = {
+                id: 'outfit-' + Date.now(),
+                name,
+                brand,
+                imageUrl: finalImageUrl,
+                price1,
+                price3,
+                price5,
+                description: desc || `ชุดพร้อมเช่าจากป้าย ${brand} สภาพดี สะอาดพร้อมส่ง`,
+                isFeatured: false,
+                sortOrder: 999,
+                createdAt: Date.now()
+            };
+
+            outfits.push(newOutfit);
+            saveStateAndBroadcast();
+
+            pendingNewOutfitImageData = '';
+            document.getElementById('addOutfitForm').reset();
+            document.getElementById('newOutfitBrand').value = 'SHEIN';
+            document.getElementById('newPrice1').value = 69;
+            document.getElementById('newPrice3').value = 139;
+            document.getElementById('newPrice5').value = 189;
+            showToast("เพิ่มชุดเช่าใหม่ขึ้นหน้าร้านเรียลไทม์แล้ว!", "success");
+        }
+
+        function deleteOutfit(outfitId) {
+            outfits = outfits.filter(o => o.id !== outfitId);
+            saveStateAndBroadcast();
+            showToast("ลบชุดออกจากหน้าร้านแล้ว", "info");
+        }
+
+        function updateBookingStatus(bookingId, newStatus) {
+            const target = bookings.find(b => b.id === bookingId);
+            if (target) {
+                target.status = newStatus;
+                saveStateAndBroadcast();
+                showToast(`อัปเดตสถานะเป็น "${newStatus}" เรียลไทม์แล้ว`, "success");
+            }
+        }
+
+        function deleteBooking(bookingId) {
+            bookings = bookings.filter(b => b.id !== bookingId);
+            saveStateAndBroadcast();
+            showToast("ลบรายการคิวเรียบร้อยแล้ว", "info");
+        }
+
+        // Custom Toast Notification
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toastContainer');
+            if (!container) return;
+
+            const toast = document.createElement('div');
+            const bgColors = {
+                success: 'bg-[#543850] text-white border-[#8c5883]',
+                error: 'bg-rose-600 text-white border-rose-400',
+                info: 'bg-white text-[#543850] border-[#d6c8d4]'
+            };
+            toast.className = `pointer-events-auto px-4 py-3 rounded-2xl shadow-lg border text-xs sm:text-sm font-medium flex items-center gap-2.5 transition-all duration-300 transform translate-y-2 opacity-0 ${bgColors[type] || bgColors.info}`;
+            toast.innerHTML = `
+                <i data-lucide="${type === 'error' ? 'alert-circle' : 'sparkles'}" class="w-4 h-4 shrink-0"></i>
+                <span>${message}</span>
+            `;
+            container.appendChild(toast);
+            refreshIcons();
+
+            requestAnimationFrame(() => {
+                toast.classList.remove('translate-y-2', 'opacity-0');
+            });
+
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-2');
+                setTimeout(() => toast.remove(), 300);
+            }, 3500);
+        }
+
+        // Initialize Immediately on DOM Ready
+        function initApp() {
+            const todayStr = getTodayDateString();
+            const startInput = document.getElementById('bookingStartDate');
+            if (startInput) {
+                startInput.min = todayStr;
+                startInput.value = todayStr;
+            }
+            loadStateFromStorage();
+            renderAll();
+            refreshIcons();
+        }
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initApp);
+        } else {
+            initApp();
+        }
+    </script>
+</body>
+</html>
